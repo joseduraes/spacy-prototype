@@ -15,10 +15,32 @@ INTENT_VERBS: dict[str, str] = {
     "ligar": "turn_on",
     "desliga": "turn_off",
     "desligar": "turn_off",
-    # TODO: acende/acender, apaga/apagar -> turn_on/turn_off
-    # TODO: abre/abrir, sobe/subir -> open ; fecha/fechar, desce/descer -> close
-    # TODO: aumenta/aumentar -> increase ; baixa/baixar, diminui/diminuir -> decrease
-    # TODO: põe/pôr, mete/meter, coloca/colocar, muda/mudar -> set
+    "acende": "turn_on",
+    "acender": "turn_on",
+    "apaga": "turn_off",
+    "apagar": "turn_off",
+    "abre": "open",
+    "abrir": "open",
+    "sobe": "open",
+    "subir": "open",
+    "fecha": "close",
+    "fechar": "close",
+    "desce": "close",
+    "descer": "close",
+    "aumenta": "increase",
+    "aumentar": "increase",
+    "baixa": "decrease",
+    "baixar": "decrease",
+    "diminui": "decrease",
+    "diminuir": "decrease",
+    "põe": "set",
+    "pôr": "set",
+    "mete": "set",
+    "meter": "set",
+    "coloca": "set",
+    "colocar": "set",
+    "muda": "set",
+    "mudar": "set",
 }
 
 INTENTS = ["turn_on", "turn_off", "open", "close", "increase", "decrease", "set"]
@@ -30,8 +52,13 @@ INTENTS = ["turn_on", "turn_off", "open", "close", "increase", "decrease", "set"
 DEVICE_PATTERNS: list[dict] = [
     {"label": "DEVICE", "id": "luz", "pattern": [{"LOWER": {"IN": ["luz", "luzes"]}}]},
     {"label": "DEVICE", "id": "ar condicionado", "pattern": [{"LOWER": "ar"}, {"LOWER": "condicionado"}]},
-    # TODO: aquecedor, televisão, persiana(s), aspirador, forno, porta,
-    #       máquina de lavar, candeeiro ... (look through data/commands.jsonl)
+    {"label": "DEVICE", "id": "aquecedor", "pattern": [{"LOWER": "aquecedor"}]},
+    {"label": "DEVICE", "id": "televisão", "pattern": [{"LOWER": "televisão"}]},
+    {"label": "DEVICE", "id": "persiana", "pattern": [{"LOWER": "persiana"}]},
+    {"label": "DEVICE", "id": "aspirador", "pattern": [{"LOWER": "aspirador"}]},
+    {"label": "DEVICE", "id": "forno", "pattern": [{"LOWER": "forno"}]},
+    {"label": "DEVICE", "id": "porta", "pattern": [{"LOWER": "porta"}]},
+    {"label": "DEVICE", "id": "máquina de lavar", "pattern": [{"LOWER": "máquina"}, {"LOWER": "de"}, {"LOWER": "lavar"}]},
 ]
 
 ROOM_PATTERNS: list[dict] = [

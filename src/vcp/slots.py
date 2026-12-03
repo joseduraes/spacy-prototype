@@ -21,8 +21,10 @@ def build_nlp() -> Language:
     ruler.add_patterns(DEVICE_PATTERNS + ROOM_PATTERNS) on it.
     Adding it before "ner" means your entities win where they overlap with the model's.
     """
-    # TODO
-    raise NotImplementedError
+    nlp = spacy.load(MODEL_NAME)
+    ruler = nlp.add_pipe("entity_ruler", before="ner")
+    ruler.add_patterns(DEVICE_PATTERNS + ROOM_PATTERNS)
+    return nlp
 
 
 def build_matcher(nlp: Language) -> Matcher:
@@ -40,8 +42,9 @@ def detect_intent(doc: Doc) -> str | None:
     "Podes ligar o aquecedor?" -> "turn_on" (skips "podes", finds "ligar").
     Return None if no verb is found.
     """
-    # TODO
-    raise NotImplementedError
+    for token in doc:
+        if token.lower_ in INTENT_VERBS:
+            return INTENT_VERBS[token.lower_]
 
 
 def find_entities(doc: Doc, label: str) -> list[Span]:
